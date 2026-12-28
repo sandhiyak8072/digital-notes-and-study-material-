@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <img src="images.jpg" alt="StudyHub Book Logo">
+    <title>StudyHub - Digital Notes Organizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+    <h2>📚 StudyHub</h2>
+    <p class="tagline">Your Learning Space</p>
+
+    <nav>
+        <a href="#" class="active" data-page="dashboard">🏠 Dashboard</a>
+        <a href="#" data-page="library">📖 My Library</a>
+        <a href="#" data-page="bookmarks">⭐ Bookmarks</a>
+        <a href="#" data-page="subjects">📚 Subjects</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="themeBtn">🌙 Dark Mode</button>
+    </div>
+</div>
+
+<main class="main">
+
+    <header>
+        <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p>Organize your learning materials in one place.</p>
+        </div>
+        <button class="upload-btn" id="uploadBtn">+ Add Notes</button>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>📄 Total Notes</span>
+            <h2 id="totalNotes">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>📚 Subjects</span>
+            <h2 id="totalSubjects">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>⭐ Bookmarks</span>
+            <h2 id="totalBookmarks">0</h2>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <input type="text" id="searchInput"
+            placeholder="🔍 Search your notes...">
+
+        <select id="subjectFilter">
+            <option value="All">All Subjects</option>
+            <option value="Computer Networks">Computer Networks</option>
+            <option value="Java Programming">Java Programming</option>
+            <option value="Web Technology">Web Technology</option>
+            <option value="Multimedia">Multimedia</option>
+            <option value="Data Structures">Data Structures</option>
+            <option value="Other">Other</option>
+        </select>
+    </section>
+
+    <section id="uploadSection" class="upload-section hidden">
+        <h2>Add New Study Material</h2>
+
+        <form id="notesForm">
+            <label>Note Title</label>
+            <input type="text" id="noteTitle"
+                placeholder="Enter note title" required>
+
+            <label>Subject</label>
+            <select id="noteSubject" required>
+                <option value="">Select Subject</option>
+                <option>Computer Networks</option>
+                <option>Java Programming</option>
+                <option>Web Technology</option>
+                <option>Multimedia</option>
+                <option>Data Structures</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea id="noteDescription"
+                placeholder="Enter a short description"></textarea>
+
+            <label>Upload PDF</label>
+            <input type="file" id="noteFile"
+                accept=".pdf,application/pdf" required>
+
+            <div class="form-buttons">
+                <button type="submit" class="upload-btn">
+                    Save Notes
+                </button>
+                <button type="button" id="cancelBtn" class="cancel-btn">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="library-section">
+        <div class="section-heading">
+            <h2 id="sectionTitle">Recent Study Materials</h2>
+            <span id="resultCount">0 materials</span>
+        </div>
+
+        <div id="notesContainer" class="notes-grid"></div>
+
+        <div id="emptyMessage" class="empty">
+            <h2>📚 No Notes Found</h2>
+            <p>Upload your first study material to get started!</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- PDF Preview Modal -->
+<div id="pdfModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="pdfTitle">PDF Preview</h3>
+            <button id="closeModal">✕</button>
+        </div>
+        <iframe id="pdfFrame" title="PDF Preview"></iframe>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
